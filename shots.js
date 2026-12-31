@@ -1,0 +1,18 @@
+// 每句台词说话时看什么：说到什么就看什么，不拍嘴。写法：'画面' 或 '画面>画面@台词里换画面的那几个字'
+(function (g) {
+  const SHOTS = {
+    man_hello: 'man-hands', man_ten: 'clock', man_src: 'clock', man_snow: 'stopped', man_bang: 'tv', man_med: 'packet', man_foot: 'ankle>prints@我现在走路', man_tv: 'tv', man_power: 'candle', man_bp: 'log', man_zhou: 'boiler', man_lin: 'room',
+    man_fight: 'dinner', man_fight_no: 'chair', man_letter: 'burning', man_letter_no: 'burning', man_clock: 'clock', man_clock_no: 'clock', man_wet: 'clock>coat@顾叔叔他', man_wet_no: 'lobby', man_owner: 'chair', man_suspect: 'man-hands', man_accuse: 'ankle', man_comfort: 'man-hands', man_threat: 'man-hands', man_thanks: 'man-hands', man_chat: 'man-hands',
+    zhou_hello: 'boiler', zhou_find: 'kettle>study@推门一看', zhou_prints: 'prints', zhou_power: 'generator', zhou_clock: 'clock', zhou_why: 'clock', zhou_clockslow: 'clock', zhou_clockslow_no: 'clock', zhou_saw: 'window', zhou_time: 'boiler', zhou_snow: 'snowing', zhou_money: 'zhou-hands>chair@他说再等一天', zhou_money_no: 'boiler', zhou_where: 'generator', zhou_where2: 'boiler', zhou_when: 'generator',
+    zhou_fight: 'dinner', zhou_gu: 'gu-bag', zhou_smoke: 'gu-hands', zhou_smoke_no: 'boiler', zhou_lin: 'room', zhou_owner: 'chair', zhou_suspect: 'zhou-hands', zhou_accuse: 'zhou-hands', zhou_comfort: 'zhou-hands', zhou_threat: 'zhou-hands', zhou_thanks: 'yard', zhou_chat: 'zhou-hands',
+    lin_hello: 'room', lin_where: 'radio', lin_bang: 'radio>window@紧接着', lin_src: 'radio', lin_notes: 'lin-hands', lin_snow: 'lin-hands', lin_window: 'window', lin_versus: 'window', lin_id: 'hospital', lin_id_no: 'yard', lin_letter: 'envelope', lin_letter_no: 'room', lin_gu: 'dinner', lin_man: 'lobby', lin_power: 'candle', lin_clock: 'candle>clock@那他们说', lin_clock_no: 'lin-hands',
+    lin_old: 'hospital', lin_old_no: 'lin-hands', lin_owner: 'chair', lin_suspect: 'lin-hands', lin_accuse: 'envelope', lin_comfort: 'lin-hands', lin_threat: 'lin-hands', lin_thanks: 'lin-hands', lin_chat: 'lin-hands',
+    gu_hello: 'gu-bag', gu_cause: 'study', gu_censer: 'censer', gu_when: 'gu-bag', gu_ten: 'lobby', gu_watch: 'gu-hands', gu_how: 'clock', gu_med: 'ankle>packet@换完了', gu_packet: 'packet', gu_bp: 'snowing', gu_bp_no: 'log', gu_torn: 'log', gu_zhousaid: 'snowing', gu_rub: 'log', gu_smoke: 'coat', gu_smoke_no: 'gu-hands', gu_nosmoke: 'coat', gu_ill: 'chair', gu_old: 'hospital', gu_old_no: 'hospital', gu_clock: 'clock', gu_clock_no: 'clock',
+    gu_prints: 'yard', gu_bang: 'tv', gu_snow: 'stopped', gu_power: 'candle', gu_man: 'lobby', gu_zhou: 'boiler', gu_lin: 'dinner', gu_owner: 'chair', gu_suspect: 'gu-hands', gu_accuse: 'lobby', gu_comfort: 'chair', gu_threat: 'gu-hands', gu_thanks: 'yard', gu_chat: 'gu-hands',
+    man_lost1: 'man-hands', man_lost2: 'lobby', man_lost3: 'man-hands', zhou_lost1: 'boiler', zhou_lost2: 'zhou-hands', zhou_lost3: 'zhou-hands', lin_lost1: 'lin-hands', lin_lost2: 'radio', lin_lost3: 'lin-hands', gu_lost1: 'gu-hands', gu_lost2: 'gu-bag', gu_lost3: 'gu-hands',
+    gu_q1: 'yard', gu_q1ok: 'snowing', gu_q2: 'lobby', gu_q2ok: 'candle', gu_q2ok2: 'log', gu_more1: 'gu-hands', gu_more2: 'gu-hands', gu_bare: 'packet', gu_q3: 'gu-hands', gu_q3ok: 'packet', gu_q4: 'chair', gu_miss1: 'gu-hands', gu_miss2: 'yard', gu_miss3: 'gu-hands', gu_confess: 'chair>censer@他说，老顾',
+    zhou_wrong: 'zhou-hands', lin_wrong: 'hospital', man_wrong: 'ankle', lin_choose: 'hospital', lin_open: 'envelope', lin_hush: 'lin-hands', lin_which: 'lin-hands',
+  };
+  const plan = (id) => { const [a, rest] = SHOTS[id].split('>'); const [b, at] = (rest || '').split('@'); return { a, b, at }; };
+  g.SHOTS = { all: SHOTS, plan }; if (typeof module !== 'undefined') module.exports = g.SHOTS;
+})(globalThis);
