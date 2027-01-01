@@ -7,10 +7,9 @@
       this.stop(); if (!SR) return Promise.reject(fail('unavailable'));
       return new Promise((ok, no) => {
         const r = new SR(); let fin = '', live = '', err = null, timer = null, opened = false; this.cur = r; r.lang = 'zh-CN'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
-        try { if ('phrases' in r && g.SpeechRecognitionPhrase) r.phrases = STORY.words.map((w) => new SpeechRecognitionPhrase(w, 3)); } catch {}   // 浏览器支持的话，提示它剧中的人名和物件
         r.onaudiostart = () => { opened = true; };
         r.onresult = (e) => { fin = ''; live = ''; for (const x of e.results) (x.isFinal ? (fin += x[0].transcript) : (live += x[0].transcript)); onPartial(fin + live); clearTimeout(timer); timer = setTimeout(() => r.stop(), live ? silence + 500 : silence); };
-        r.onerror = (e) => { if (e.error === 'phrases-not-supported') { STORY.words = []; } err = e.error; };
+        r.onerror = (e) => { err = e.error; };
         r.onend = () => { clearTimeout(timer); if (this.cur === r) this.cur = null; if (r.dead) return no(fail('aborted')); const t = (fin + live).trim(); t ? ok(t) : no(fail(err && err !== 'no-speech' ? err : opened ? 'no-speech' : 'mic-stuck')); };
         r.finish = () => r.stop(); try { r.start(); } catch { no(fail('busy')); }
       });
@@ -21,11 +20,36 @@
   const Mouth = {
     book: {}, turns: {}, vol: 1, end: null, cache: new Map(), quiet: false,
     async init() { const get = (u) => fetch(u).then((r) => r.json()).catch(() => ({})); [this.book, this.turns] = await Promise.all([get('media/narr.json'), get('media/turns.json')]); },
-    unlock() { for (const k of ['a', 'v']) { const e = (this[k] ||= new Audio()); e.src = HUSH; const p = e.play(); p && p.catch(() => {}); } },   // 手机要在点击时先放一下，之后才许自动出声
+    unlock() {
+      const AC = g.AudioContext || g.webkitAudioContext;
+      if (AC) { this.context ||= new AC(); this.context.resume().catch(() => {}); }
+      else for (const k of ['a', 'v']) { const e = (this[k] ||= new Audio()); e.src = HUSH; const p = e.play(); p && p.catch(() => {}); }
+    },
     get(u) { if (!this.cache.has(u)) { this.cache.set(u, fetch(u).then((r) => (r.ok ? r.blob() : null)).then((b) => b && URL.createObjectURL(b)).catch(() => null)); if (this.cache.size > 40) { const [k, v] = this.cache.entries().next().value; this.cache.delete(k); v.then((x) => x && setTimeout(() => URL.revokeObjectURL(x), 60000)); } } return this.cache.get(u); },
     hold(ms) { return new Promise((ok) => { const t = setTimeout(ok, this.quiet ? 60 : ms); this.end = () => { clearTimeout(t); ok(); }; }); },
     async play(el, u, text, onStart) {
       const src = this.quiet ? null : await this.get(u); if (!src) { onStart && onStart(null); await this.hold(600 + text.length * 170); this.end = null; return false; }
+      if (this.context) {
+        let cancelled = false, source = null;
+        this.end = () => { cancelled = true; if (source) source.stop(); };
+        try {
+          const bytes = await (await fetch(src)).arrayBuffer();
+          const buffer = await this.context.decodeAudioData(bytes);
+          if (cancelled) return false;
+          if (this.context.state !== 'running') await this.context.resume();
+          if (cancelled) return false;
+          source = this.context.createBufferSource(); source.buffer = buffer;
+          const gain = this.context.createGain(); gain.gain.value = this.vol;
+          source.connect(gain).connect(this.context.destination);
+          await new Promise((resolve) => {
+            source.onended = resolve;
+            this.end = () => { cancelled = true; try { source.stop(); } catch {} resolve(); };
+            source.start(); if (onStart) onStart(source);
+          });
+          return !cancelled;
+        } catch { if (!cancelled) await this.hold(600 + text.length * 170); return false; }
+        finally { this.end = null; }
+      }
       el.src = src; el.volume = this.vol;
       await new Promise((ok) => { const done = () => { clearTimeout(guard); el.pause(); el.onended = el.onerror = null; this.end = null; ok(); }, guard = setTimeout(done, 40000); this.end = done; el.onended = el.onerror = done; el.play().then(() => onStart && onStart(el), done); });
       return true;

@@ -38,3 +38,7 @@ input[type=range]{width:100%;accent-color:var(--lamp)}input[type=checkbox]{width
 #ending{position:fixed;inset:0;display:grid;place-content:center;gap:18px;padding:32px;background:rgba(10,15,19,.8);overflow:auto}#ending>*{max-width:640px}#ending h1{font-size:54px}#ending p{font:500 20px/1.75 var(--text)}#ending .rank{color:var(--lamp);font:600 16px var(--ui)}
 @media(max-width:700px){#hud{flex-direction:column;align-items:flex-start;gap:8px;padding-inline:14px}#hud button{padding:6px 12px}#clue{top:130px;left:14px}#foot{padding-inline:14px}#talk{flex-wrap:wrap}#typed{margin:0;width:100%}#typed input{flex:1;width:auto}#spots button{font-size:14px}#asks button{font-size:16px;padding:7px 12px}.row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){#clue article{animation:none}}
+
+/* 把语音提问作为可选入口 */
+#title #btnVoice { font-size: 14px; padding: 7px 10px; color: var(--dim); }
+#title #btnVoice:disabled { opacity: .5; cursor: not-allowed; }

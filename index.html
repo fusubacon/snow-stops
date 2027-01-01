@@ -6,7 +6,7 @@
 <meta name="description" content="1994 年冬天，山里旅馆的老板死在院子对面的小屋里，雪地上没有一个脚印。打开网页就能玩的推理游戏。">
 <meta property="og:title" content="雪停之后"><meta property="og:description" content="山里旅馆的老板死了，雪地上没有一个脚印。打开网页就能玩的推理游戏。"><meta property="og:image" content="https://peigen.company/snow-stops/media/yard.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2310171c'/><g stroke='%23eef3f5' stroke-width='2.4' stroke-linecap='round'><path d='M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11'/></g></svg>">
-<link rel="stylesheet" href="style.css?v=300ae1e">
+<link rel="stylesheet" href="style.css?v=3c30744">
 </head>
 <body data-screen="title" data-mode="look" data-state="idle">
 <canvas id="cv" aria-hidden="true"></canvas>
@@ -29,10 +29,10 @@
   <h1>雪停之后</h1>
   <p class="lead">1994 年冬天，一家山里的旅馆。老板死在院子对面的小屋里，雪地上没有一个脚印。</p>
   <p>四个人，十一点就都要离开。你有一个早上的时间。</p>
-  <ul><li>看东西、换地方，直接点。</li><li>问话，点问题、打字、用嘴说，都可以。</li><li>游戏不会告诉你谁在说谎。</li></ul>
-  <div class="row"><button id="btnStart" type="button" class="hot">开始</button><button id="btnVoice" type="button">开始，用嘴问</button><button id="btnResume" type="button" hidden>接着上次</button></div>
+  <ul><li>点击场景里的物品查看线索，点地名切换地点。</li><li>想问谁就点谁。可以选现成的问题，也可以自己打字或说话。</li><li>找到的线索会记在「笔记」里。</li></ul>
+  <div class="row"><button id="btnStart" type="button" class="hot">开始游戏</button><button id="btnVoice" type="button">语音提问</button><button id="btnResume" type="button" hidden>接着上次</button></div><p id="voiceHelp" class="fine" hidden></p>
   <p id="ready" role="status"></p>
-  <p class="fine">建议戴耳机。选「用嘴问」时，浏览器会把声音发给它自带的识别服务转成文字，本游戏不保存。人物、画面和配音由 AI 生成，故事纯属虚构。</p>
+  <p class="fine">默认点选或打字提问。语音提问会使用浏览器的语音识别服务，本游戏不保存录音。配音音量可在设置中调整。人物、画面和配音由 AI 生成，故事纯属虚构。</p>
 </div></section>
 <section id="ending" hidden></section>
 <aside id="book" hidden aria-label="笔记"><header><h2>笔记</h2><button type="button" data-close>合上</button></header><div id="bookBody"></div></aside>
@@ -40,11 +40,11 @@
   <label for="setVoice">人物和旁白</label><input id="setVoice" type="range" min="0" max="1" step="0.05">
   <label for="setFx">环境声</label><input id="setFx" type="range" min="0" max="1" step="0.05">
   <label for="setMusic">配乐</label><input id="setMusic" type="range" min="0" max="1" step="0.05">
-  <label class="row"><input id="setMode" type="checkbox">用嘴问话</label>
+  <label class="row"><input id="setMode" type="checkbox">语音提问</label>
   <label class="row"><input id="setAuto" type="checkbox">对方说完，自动开始听</label>
-  <label class="row"><input id="setType" type="checkbox">用嘴问话时，也显示打字框</label>
+  <label class="row"><input id="setType" type="checkbox">语音提问时，也显示打字框</label>
   <button id="btnRestart" type="button">从头再来</button>
 </aside>
-<script src="sounds.js?v=300ae1e"></script><script src="story.js?v=300ae1e"></script><script src="engine.js?v=300ae1e"></script><script src="corpus.js?v=300ae1e"></script><script src="brain.js?v=300ae1e"></script><script src="audio.js?v=300ae1e"></script><script src="voice.js?v=300ae1e"></script><script src="shots.js?v=300ae1e"></script><script src="stage.js?v=300ae1e"></script><script src="app.js?v=300ae1e"></script>
+<script src="sounds.js?v=3c30744"></script><script src="story.js?v=3c30744"></script><script src="engine.js?v=3c30744"></script><script src="corpus.js?v=3c30744"></script><script src="brain.js?v=3c30744"></script><script src="audio.js?v=3c30744"></script><script src="voice.js?v=3c30744"></script><script src="shots.js?v=3c30744"></script><script src="stage.js?v=3c30744"></script><script src="app.js?v=3c30744"></script>
 </body>
 </html>

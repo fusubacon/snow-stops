@@ -41,7 +41,7 @@
   async function fetchAhead(who) { const names = [...new Set(S.lines.filter((l) => l.npc === who && !l.trial).map((l) => SHOTS.plan(l.id).a))]; for (const n of names) { if (npc !== who) return; await STAGE.cut(n); } }
 
   // ───────── 听 ─────────
-  const WHY = { 'not-allowed': '浏览器没有话筒权限。点地址栏左边的图标允许，或者先打字。', unavailable: '这个浏览器不能听写，请用 Chrome，或者先打字。', network: '识别服务连不上，稍后再试，或者先打字。', 'mic-stuck': '话筒没有打开。检查系统的输入设备，或重启浏览器；也可以先打字。', 'audio-capture': '找不到话筒。检查系统的输入设备，或者先打字。' };
+  const WHY = { 'not-allowed': '浏览器没有话筒权限。点地址栏左边的图标允许，或者先打字。', unavailable: '当前浏览器不支持语音提问，可以先打字。', network: '语音识别服务连不上，请检查网络，或先打字。', 'no-speech': '没有听到声音。请检查麦克风，然后点话筒重试，也可以打字。', 'mic-stuck': '话筒没有打开。检查系统的输入设备，或重启浏览器；也可以先打字。', 'audio-capture': '找不到话筒。检查系统的输入设备，或者先打字。' };
   async function hear() {
     const my = run; state('listening'); $('heard').textContent = ''; AUDIO.duck(true);
     try { const t = await Ears.listen({ onPartial: (p) => { $('heard').textContent = p; } }); AUDIO.duck(false); if (my === run) { mute = 0; heard(t); } }
@@ -121,6 +121,6 @@
   $('setMode').checked = voice(); $('setMode').onchange = (e) => { set.mode = e.target.checked ? 'voice' : 'tap'; Ears.stop(); vol(); save(); if (B.dataset.state !== 'speaking' && (npc || waiting)) ready(); };
   addEventListener('keydown', (e) => { if (e.target.matches('input')) return; if (e.code === 'Space' && !e.target.matches('button:not(#orb)')) { e.preventDefault(); orb(); } if (e.key === 'Escape') panel(null); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { Ears.stop(); AUDIO.pause(); if (B.dataset.state === 'listening') state('idle'); } else AUDIO.resume(); });
-  vol(); STAGE.scene('yard'); $('btnResume').hidden = !log.length; if (!Ears.ok) { set.mode = 'tap'; $('btnVoice').hidden = true; $('setMode').parentElement.hidden = true; vol(); }
+  vol(); STAGE.scene('yard'); $('btnResume').hidden = !log.length; if (!Ears.ok) { set.mode = 'tap'; $('btnVoice').disabled = true; $('voiceHelp').hidden = false; $('voiceHelp').textContent = '当前浏览器不支持语音提问，可以选择打字提问。'; $('setMode').parentElement.hidden = true; vol(); }
   Mouth.init(); g_test = { get log() { return log; }, st, heard, go, look, talk, accuse, face, get npc() { return npc; } };
 }
